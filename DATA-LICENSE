@@ -1,0 +1,13 @@
+The registry data in this repository (crawlers.json) is licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+  https://creativecommons.org/licenses/by/4.0/
+
+Attribution: "CrawlClick crawler registry, https://github.com/crawlclick/crawler-registry".
+
+Each entry links to its vendor's own documentation. Those vendor documents, and the IP range files
+and key directories the entries point at, belong to their vendors and are not covered by this
+licence.
+
+The code in this repository (scripts, tests and the JSON Schema) is licensed under the Apache
+License 2.0; see LICENSE.
