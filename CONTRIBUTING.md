@@ -27,3 +27,11 @@ open one.
 Report anything that could let a client be misidentified as a verified agent privately, as
 described in the organisation's [security policy](https://github.com/crawlclick/.github/blob/main/SECURITY.md),
 not in a public issue.
+
+## Releasing
+
+1. Record changes under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+2. To release, rename that section to `## [X.Y.Z] - YYYY-MM-DD` and merge it.
+3. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+The release workflow publishes a GitHub Release with that changelog section as its notes, and fails if the section is missing.
