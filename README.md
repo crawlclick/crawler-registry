@@ -1,5 +1,8 @@
 # CrawlClick crawler registry
 
+[![CI](https://github.com/crawlclick/crawler-registry/actions/workflows/ci.yml/badge.svg)](https://github.com/crawlclick/crawler-registry/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/crawlclick/crawler-registry)](LICENSE)
+
 The list of AI crawlers and agents that [CrawlClick](https://www.crawlclick.com) identifies, as open
 data: each agent's user-agent tokens, what its fetches are for, whether CrawlClick ever places a
 disclosed insertion for it, and the vendor-published sources that can verify it (IP range files,
