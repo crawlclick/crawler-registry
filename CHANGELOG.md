@@ -8,6 +8,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Tests check that crawlers.json keeps its generated formatting and that last_reviewed is not in the future (#14).
 - `crawlers.json`: 29 AI crawlers and agents (reviewed 2026-11-23) with user-agent tokens, purpose,
   phase, ad eligibility, and vendor-published IP range files, reverse-DNS suffixes and Web Bot Auth
   key directories.

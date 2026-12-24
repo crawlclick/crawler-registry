@@ -7,7 +7,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
-const registry = JSON.parse(readFileSync(join(ROOT, 'crawlers.json'), 'utf8'));
+const text = readFileSync(join(ROOT, 'crawlers.json'), 'utf8');
+const registry = JSON.parse(text);
 const schema = JSON.parse(readFileSync(join(ROOT, 'schema', 'crawlers.schema.json'), 'utf8'));
 const agentSchema = schema.$defs.agent;
 const PHASES = agentSchema.properties.phase.enum;
@@ -22,6 +23,18 @@ function isHttpsUrl(value) {
     return false;
   }
 }
+
+test('crawlers.json keeps the generated formatting', () => {
+  assert.equal(text, JSON.stringify(registry, null, 2) + '\n',
+    'crawlers.json is not in generated format: run npm run sync, do not edit by hand');
+});
+
+test('last_reviewed is no later than tomorrow in UTC', () => {
+  const tomorrow = new Date();
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  assert.ok(registry.last_reviewed <= tomorrow.toISOString().slice(0, 10),
+    'last_reviewed is in the future: check the API review date and run npm run sync');
+});
 
 test('top level has exactly last_reviewed and agents', () => {
   assert.deepEqual(Object.keys(registry).sort(), ['agents', 'last_reviewed']);
