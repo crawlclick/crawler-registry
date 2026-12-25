@@ -55,6 +55,19 @@ test('every agent has exactly the schema fields with the right types', () => {
   }
 });
 
+test('each vendor has a single spelling', () => {
+  const spellings = new Map();
+  for (const { vendor } of registry.agents) {
+    const key = vendor.toLowerCase().replace(/[ .-]/g, '');
+    if (spellings.has(key)) {
+      assert.equal(vendor, spellings.get(key),
+        `vendor "${vendor}" also spelled "${spellings.get(key)}"`);
+    } else {
+      spellings.set(key, vendor);
+    }
+  }
+});
+
 test('ids are unique, lower-case slugs', () => {
   const ids = registry.agents.map((a) => a.id);
   assert.equal(new Set(ids).size, ids.length, 'duplicate id');
@@ -107,6 +120,16 @@ test('key directories live at the RFC well-known path, and only for signing agen
       assert.ok(a.supports_signature, `${a.id}: key_directory without supports_signature`);
     }
     if (a.signature_agent !== null) assert.ok(a.supports_signature, `${a.id}: signature_agent without supports_signature`);
+  }
+});
+
+test('each signing agent has a key directory for its vendor', () => {
+  const vendors = new Set(registry.agents
+    .filter((a) => a.key_directory !== null)
+    .map((a) => a.vendor.toLowerCase()));
+  for (const a of registry.agents) {
+    if (a.supports_signature)
+      assert.ok(vendors.has(a.vendor.toLowerCase()), `${a.id} signs but vendor ${a.vendor} has no key_directory`);
   }
 });
 

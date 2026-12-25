@@ -8,6 +8,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Test that each vendor is spelled one way across the registry (#12).
+- Test that every signing agent's vendor publishes a key directory in the registry (#13).
 - Tests check that crawlers.json keeps its generated formatting and that last_reviewed is not in the future (#14).
 - `crawlers.json`: 29 AI crawlers and agents (reviewed 2026-11-23) with user-agent tokens, purpose,
   phase, ad eligibility, and vendor-published IP range files, reverse-DNS suffixes and Web Bot Auth

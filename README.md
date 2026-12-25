@@ -117,7 +117,8 @@ npm test    # Node 22+, no dependencies
 The tests enforce the schema and the rules the API keeps: unique ids, known phases, training never
 ad-eligible, an https vendor citation on every entry, lower-case tokens, dot-prefixed rDNS suffixes,
 key directories at the well-known path, unique `Signature-Agent` values, and no entry shadowed by an
-earlier one's tokens.
+earlier one's tokens. Each vendor must have one consistent spelling. Every signing agent must have
+a key directory on its own entry or another entry from the same vendor.
 
 ## Licence
 
