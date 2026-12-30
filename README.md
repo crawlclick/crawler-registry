@@ -13,6 +13,7 @@ from it agrees with how CrawlClick classifies the same traffic.
 
 - **Data:** [`crawlers.json`](crawlers.json) (also served at <https://docs.crawlclick.com/crawlers.json>)
 - **Schema:** [`schema/crawlers.schema.json`](schema/crawlers.schema.json) (JSON Schema 2020-12)
+- **TypeScript:** [`types/crawlers.d.ts`](types/crawlers.d.ts) exports `Crawlers` (the file) and `Agent` (one entry).
 - **Field reference:** <https://docs.crawlclick.com/verification/registry/>
 - **One page per agent:** <https://docs.crawlclick.com/crawlers/>
 
@@ -113,6 +114,10 @@ link to the vendor's document; see [CONTRIBUTING.md](CONTRIBUTING.md).
 ```bash
 npm test    # Node 22+, no dependencies
 ```
+
+After a structural schema change, run `npm run generate:types` and commit the regenerated declaration.
+`npm test` compares it with the current schema without writing files. The types describe the JSON
+shape, not runtime constraints such as patterns or minimum lengths.
 
 The tests enforce the schema and the rules the API keeps: unique ids, known phases, training never
 ad-eligible, an https vendor citation on every entry, lower-case tokens, dot-prefixed rDNS suffixes,
