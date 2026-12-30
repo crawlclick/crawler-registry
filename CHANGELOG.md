@@ -8,6 +8,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- TypeScript declarations generated from the registry schema and checked by `npm test` (#1).
 - Test that each vendor is spelled one way across the registry (#12).
 - Test that every signing agent's vendor publishes a key directory in the registry (#13).
 - Tests check that crawlers.json keeps its generated formatting and that last_reviewed is not in the future (#14).
